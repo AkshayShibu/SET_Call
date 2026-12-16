@@ -167,8 +167,8 @@ function render() {
   app.innerHTML = `
     <header class="topbar">
       <a class="brand" href="#" aria-label="SetCall home">
-        <span class="brand-mark">N</span>
-        <span>NERAAM</span>
+        <span class="brand-mark">CS</span>
+        <span>Call Sheet</span>
       </a>
 
       <span class="topbar-note">YOUR DAILY PRODUCTION PLANNER</span>
