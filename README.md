@@ -5,7 +5,8 @@ A tiny, mobile-friendly film production call sheet builder.
 ## Features
 
 - Enter production name, shoot date, location and general call time.
-- Add and remove scenes and cast members.
+- Keep several call sheets (one per project/day), each with its own preview, PDF and share link.
+- Add, edit and remove scenes and cast members.
 - Automatically sort scenes and cast by time.
 - Save the working sheet in browser LocalStorage.
 - Create a shareable, read-only URL snapshot (no sign-in or backend).
@@ -37,7 +38,7 @@ Your editable sheet is saved only in the current browser. A shared URL contains 
 
 ## Deployment
 
-Push this repository to GitHub, then import it into Netlify or Vercel.
+Push this repository to GitHub, then import it into Netlify or Vercel. The included GitHub Pages workflow builds with the repository name as the base path automatically.
 
 - Build command: `npm run build`
 - Publish/output directory: `dist`
@@ -52,12 +53,13 @@ Suggested disclosure (edit to match what you actually did): "I used ChatGPT to h
 
 Kept out of scope: user accounts, cloud database, multi-user editing and AI scene-list parsing.
 
-Possible next steps: add editable existing scene/cast entries, validate overlapping call times, and optionally add a plain-text scene-list importer.
+Possible next steps: validate overlapping call times, and optionally add a plain-text scene-list importer.
 
 
-## Date and time validation
+## Call sheets, dates and times
 
-- The shoot date picker blocks dates before the visitor's local today.
-- If the shoot date is today, general call, scene times and cast call times cannot be earlier than the current local time.
-- For a future shoot date, any time of day can be selected.
-- The form validates these rules again when submitted, rather than relying only on browser input restrictions.
+- Each call sheet is saved separately in the browser. Pick one with the chips above the tabs; Preview, Print/Save PDF and Create share link always use the open sheet.
+- The PDF file name is `<production> - <date> - Call Sheet`, so two projects never share a file name.
+- New shoot dates cannot be in the past. Times are not restricted, because a call sheet is a planning document and the shoot day itself is when times are most likely to have passed.
+- Scene numbers must be unique within a call sheet. Times are sorted by real clock time.
+- Data from share links and browser storage is validated before use, and bad data falls back to the saved sheets instead of crashing.

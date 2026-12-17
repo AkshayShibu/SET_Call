@@ -1,14 +1,45 @@
-const STORAGE_KEY = "setcall-sheet-v1";
+import { blankSheet, normalizeSheet } from "./utils.js";
 
-export function saveSheet(sheet) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(sheet));
+const STORE_KEY = "setcall-sheets-v2";
+const OLD_KEY = "setcall-sheet-v1"; // single-sheet save from earlier versions
+
+function freshStore() {
+  const sheet = blankSheet();
+  return { sheets: [sheet], activeId: sheet.id };
 }
 
-export function loadSheet() {
+// Loads every saved call sheet. Migrates the old single sheet without deleting it.
+export function loadStore() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const sheets = (Array.isArray(parsed?.sheets) ? parsed.sheets : [])
+        .map(normalizeSheet)
+        .filter(Boolean);
+      if (sheets.length) {
+        const activeId = sheets.some((s) => s.id === parsed.activeId) ? parsed.activeId : sheets[0].id;
+        return { sheets, activeId };
+      }
+    }
+
+    const old = localStorage.getItem(OLD_KEY);
+    if (old) {
+      const sheet = normalizeSheet(JSON.parse(old));
+      if (sheet) return { sheets: [sheet], activeId: sheet.id };
+    }
   } catch {
-    return null;
+    // Corrupt storage: start fresh below.
+  }
+  return freshStore();
+}
+
+// Returns false if the browser refused the write (private mode, quota full).
+export function saveStore(store) {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    return true;
+  } catch {
+    return false;
   }
 }

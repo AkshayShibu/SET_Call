@@ -942,3 +942,122 @@ footer {
         break-inside:avoid
     }
 }
+
+/* Call sheet switcher, edit buttons, share fallback */
+.projects {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:18px
+}
+
+.project-list {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap
+}
+
+.project-chip {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:2px;
+    max-width:220px;
+    padding:9px 14px;
+    background:#fff;
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:12px
+}
+
+.project-chip strong {
+    font-size:12px;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap
+}
+
+.project-chip span {
+    font-size:10px;
+    color:var(--muted)
+}
+
+.project-chip.active {
+    background:#111b2b;
+    color:#fff;
+    border-color:#111b2b
+}
+
+.project-chip.active span {
+    color:#c9d1dd
+}
+
+.project-new {
+    justify-content:center;
+    border-style:dashed;
+    font-size:12px;
+    font-weight:700
+}
+
+.link-button {
+    background:none;
+    border:0;
+    color:#a84436;
+    font-size:11px;
+    text-decoration:underline;
+    padding:4px
+}
+
+.form-actions {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap
+}
+
+.edit {
+    width:30px;
+    height:30px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#fff;
+    color:var(--muted)
+}
+
+.edit:hover {
+    color:var(--ink);
+    border-color:var(--ink)
+}
+
+.share-fallback {
+    margin-bottom:14px;
+    font-size:12px
+}
+
+.share-fallback input {
+    width:100%;
+    margin-top:6px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:10px
+}
+
+@media print {
+    .projects,
+    .share-fallback {
+        display:none!important
+    }
+    .sheet,
+    .sheet * {
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact
+    }
+    .sheet-columns {
+        break-inside:auto
+    }
+    .schedule-row {
+        break-inside:avoid
+    }
+}
